@@ -10,7 +10,7 @@ entities stay the same. Remove it when upstream support lands.
 ## How it works
 
 - **Library:** the integration installs [`eyalgal/pyvesync@eleva-support`](https://github.com/eyalgal/pyvesync/tree/eleva-support)
-  (`3.5.1.post2`, branch `pr563-test`). That is [webdjoe/pyvesync#563](https://github.com/webdjoe/pyvesync/pull/563) rebased on pyvesync `dev`, which now includes the Eleva 300X commit. Earlier releases used `3.5.1.post1`: pyvesync 3.5.1 plus these open upstream PRs:
+  (`3.5.1.post3`, branch `pr563-test`). That is [webdjoe/pyvesync#563](https://github.com/webdjoe/pyvesync/pull/563) rebased on pyvesync `dev`, which now includes the Eleva 300X commit, plus a fix that takes air quality from the live status. Earlier releases used `3.5.1.post1`: pyvesync 3.5.1 plus these open upstream PRs:
   - [webdjoe/pyvesync#563](https://github.com/webdjoe/pyvesync/pull/563): Eleva 500X support (`VeSyncAirEleva`)
   - [#562](https://github.com/webdjoe/pyvesync/pull/562): light-detection toggle fix
   - [#561](https://github.com/webdjoe/pyvesync/pull/561): timer fix
@@ -38,7 +38,7 @@ To go back to core, remove the repository from Marketplace (fka HACS) and restar
 
 ## Known limitations
 
-- The Eleva cloud status (`getPurifierStatus`) can lag the device by about 3 minutes. Power, mode, fan level and air quality come from the device list (`deviceProp`), which is current within about 15 seconds. Other settings are held at the value you set until the cloud catches up.
+- The Eleva cloud status (`getPurifierStatus`) can lag the device by about 3 minutes. Power, mode and fan level come from the device list (`deviceProp`), which is usually current within about 15 seconds. Air quality comes from `getPurifierStatus`, because the device list copy of it can stay frozen for hours. Other settings are held at the value you set until the cloud catches up.
 - **Auto mode profile** (Daily Comfort / Focused Care / Advanced Care) is read-only: the `setHealthProtect` parameters are still unknown.
 - The 300X's fan levels 1–4 follow #546, where the app's "Turbo" is level 4, not a separate mode.
 
